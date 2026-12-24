@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Vánoční dárek</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ťukni a rozbal si ho.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vánoční dárek">
+<meta property="og:description" content="Ťukni a rozbal si ho.">
+<meta property="og:image" content="https://dubosvladimir.github.io/darek/nahled.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Great+Vibes&display=swap">
+<style>
+:root{color-scheme:dark;--w:min(86vw,52vh,560px);--h:calc(var(--w)*.68)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:#fff6e4;font:500 18px/1.4 "Alegreya Sans","Trebuchet MS",sans-serif;
+ background:radial-gradient(circle at 50% 55%,#1d6a50 0,#0f4333 45%,#082a21 100%)}
+#sneh,#vetve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1{position:fixed;left:16px;right:16px;top:13vh;margin:0;text-align:center;font:400 min(clamp(44px,8.4vh,76px),14vw)/1.05 "Great Vibes","Segoe Script",cursive;transition:top .9s,font-size .9s}
+#rada{position:fixed;left:16px;right:16px;bottom:9vh;margin:0;text-align:center;font-size:20px;transition:opacity .3s}
+#obal{position:fixed;left:50%;top:54%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);
+ padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#obal:focus-visible{outline:3px solid #ffe2a0;outline-offset:14px;border-radius:8px}
+#obal>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#stin{z-index:0}#zada{z-index:1}#chlopen{z-index:5;transform-origin:50% 0}#voucher{z-index:3}#predek{z-index:4}#stuha{z-index:6}
+#tri{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s}
+.d3 #tri{opacity:1}.d3 #obal>svg,.cekej #obal>svg{visibility:hidden!important}.d3 #obal,.cekej #obal{animation:none!important}.d3.hotovo #tri{opacity:0}
+#voucher{position:absolute;left:50%;top:50%;max-width:none;border-radius:6px;visibility:hidden;box-shadow:0 6px 22px #0006;background:#fff}
+.klid #obal{animation:dech 3.2s ease-in-out infinite}
+@keyframes dech{0%,86%,100%{transform:none}89%{transform:rotate(-1.6deg)}92%{transform:rotate(1.6deg)}95%{transform:rotate(-1deg)}98%{transform:rotate(.6deg)}}
+.vnitrek{display:none}.rub .vnitrek{display:block}.rub .lic{display:none}
+#dole{position:fixed;left:8px;right:8px;bottom:max(5vh,58px);display:flex;gap:min(12px,2vw);justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s}
+.hotovo #dole{opacity:1;visibility:visible}
+.otevreno #rada{opacity:0}.otevreno h1{top:4.5vh;font-size:min(clamp(38px,6.4vh,60px),12vw)}
+#dole button,#dole a,#zavri{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;min-height:46px;padding:0 17px;border:1.5px solid #f3d489;border-radius:23px;background:#0b3328;color:#fff6e4;font:700 17px "Alegreya Sans","Trebuchet MS",sans-serif;cursor:pointer}
+#dole>*{font-size:min(17px,4.3vw)!important;padding:0 min(17px,3vw)!important}
+#dole a{background:#f3d489;color:#3a1408}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#lupa{position:fixed;inset:0;z-index:20;background:#082a21;overflow:auto;display:none}
+#lupa.ano{display:block}#lupa img{display:block;margin:auto;max-width:none}
+#zavri{position:fixed!important;right:14px;bottom:62px;z-index:21}#lupa:not(.ano)+#zavri{display:none}#lupa.ano+#zavri{display:inline-flex}
+@media(prefers-reduced-motion:reduce){.klid #obal{animation:none}h1{transition:none}}
+</style></head><body class="klid cekej">
+<svg id="vetve" aria-hidden="true"></svg>
+<canvas id="sneh" aria-hidden="true"></canvas>
+<h1>Veselé Vánoce</h1>
+<canvas id="tri" aria-hidden="true"></canvas>
+<button id="obal" aria-label="Rozbalit dárek">
+ <svg id="stin" viewBox="0 0 600 408"><rect x="14" y="26" width="572" height="400" rx="16" fill="#04190f" opacity=".45"/></svg>
+ <svg id="zada" viewBox="0 0 600 408"><rect width="600" height="408" rx="12" fill="#7d1019"/><rect x="14" y="8" width="572" height="380" rx="8" fill="#f0cf85"/><g id="vzor" fill="#d9ac52"></g></svg>
+ <img id="voucher" alt="">
+ <svg id="predek" viewBox="0 0 600 408">
+  <defs><linearGradient id="cp" x2="0" y2="1"><stop stop-color="#c42531"/><stop offset="1" stop-color="#a3141f"/></linearGradient></defs>
+  <path d="M0 14 L262 214 Q300 240 262 262 L12 408 Q0 408 0 394Z" fill="#b11b27"/><path d="M600 14 L338 214 Q300 240 338 262 L588 408 Q600 408 600 394Z" fill="#a51722"/>
+  <path d="M5 401 L270 208 Q300 188 330 208 L595 401 Q592 408 586 408 H14 Q8 408 5 401Z" fill="url(#cp)"/>
+  <path d="M5 401 L270 208 Q300 188 330 208 L595 401" fill="none" stroke="#e0525a" stroke-width="2.5"/>
+ </svg>
+ <svg id="chlopen" viewBox="0 0 600 408">
+  <g class="lic"><path d="M4 12 L272 258 Q300 282 328 258 L596 12Z" fill="#6d0c15" opacity=".5"/><path d="M12 0 H588 Q600 0 598 8 L326 240 Q300 262 274 240 L2 8 Q0 0 12 0Z" fill="#cf2c38"/><path d="M2 8 L274 240 Q300 262 326 240 L598 8" fill="none" stroke="#ee7076" stroke-width="2.5"/></g>
+  <g class="vnitrek"><path d="M12 0 H588 Q600 0 598 8 L326 240 Q300 262 274 240 L2 8 Q0 0 12 0Z" fill="#a3141f"/><path d="M38 0 H562 L316 212 Q300 226 284 212Z" fill="#f0cf85"/></g>
+ </svg>
+ <svg id="stuha" viewBox="0 0 600 408">
+  <defs>
+   <linearGradient id="sv"><stop stop-color="#c98f2e"/><stop offset=".22" stop-color="#f7dd97"/><stop offset=".5" stop-color="#e9bd5c"/><stop offset=".8" stop-color="#fbe8b3"/><stop offset="1" stop-color="#bf8527"/></linearGradient>
+   <linearGradient id="sh" x2="0" y2="1"><stop stop-color="#fbe8b3"/><stop offset=".3" stop-color="#e9bd5c"/><stop offset=".6" stop-color="#f7dd97"/><stop offset="1" stop-color="#bf8527"/></linearGradient>
+   <linearGradient id="sm" x2="1" y2="1"><stop stop-color="#fdf0c8"/><stop offset=".5" stop-color="#ecc266"/><stop offset="1" stop-color="#c0862a"/></linearGradient>
+   <clipPath id="ck"><rect x="-3" y="-3" width="606" height="414" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#ck)">
+   <g id="pN"><rect x="279" y="-4" width="54" height="204" fill="#5e0a12" opacity=".4"/><rect x="273" y="-4" width="54" height="204" fill="url(#sv)"/></g>
+   <g id="pS"><rect x="279" y="196" width="54" height="216" fill="#5e0a12" opacity=".4"/><rect x="273" y="196" width="54" height="216" fill="url(#sv)"/></g>
+   <g id="pW"><rect x="-4" y="175" width="308" height="54" fill="#5e0a12" opacity=".4"/><rect x="-4" y="169" width="308" height="54" fill="url(#sh)"/></g>
+   <g id="pE"><rect x="296" y="175" width="308" height="54" fill="#5e0a12" opacity=".4"/><rect x="296" y="169" width="308" height="54" fill="url(#sh)"/></g>
+  </g>
+  <g id="cL"><path d="M292 200 Q250 250 226 330 L254 322 L272 344 Q290 260 306 210Z" fill="url(#sm)"/><path d="M292 206 Q262 262 254 322 L272 344 Q290 260 306 210Z" fill="#b87b22" opacity=".35"/></g>
+  <g id="cP"><path d="M308 200 Q350 246 382 314 L352 312 L340 338 Q312 262 294 210Z" fill="url(#sm)"/><path d="M308 206 Q340 256 352 312 L340 338 Q312 262 294 210Z" fill="#b87b22" opacity=".3"/></g>
+  <g id="mL"><path d="M300 196 C262 120 176 86 146 122 C116 160 150 236 192 240 C234 242 276 222 300 196Z" fill="url(#sm)"/><path d="M296 196 C262 158 206 134 180 152 C160 172 176 212 204 216 C240 218 272 210 296 196Z" fill="#9a611a"/><path d="M296 197 C262 180 214 176 186 204 C192 212 198 215 204 216 C240 218 272 210 296 197Z" fill="#d6a344"/></g>
+  <g id="mP"><path d="M300 196 C338 120 424 86 454 122 C484 160 450 236 408 240 C366 242 324 222 300 196Z" fill="url(#sm)"/><path d="M304 196 C338 158 394 134 420 152 C440 172 424 212 396 216 C360 218 328 210 304 196Z" fill="#9a611a"/><path d="M304 197 C338 180 386 176 414 204 C408 212 402 215 396 216 C360 218 328 210 304 197Z" fill="#d6a344"/></g>
+  <g id="uz"><path d="M274 178 Q300 164 326 178 Q334 198 326 220 Q300 232 274 220 Q266 198 274 178Z" fill="url(#sv)"/><path d="M290 174 Q286 198 291 225 M310 174 Q315 198 309 225" stroke="#a96f1e" stroke-width="2.5" fill="none" opacity=".6"/></g>
+  <g id="vis"><path d="M322 216 Q352 236 372 262" stroke="#fbe8b3" stroke-width="3" fill="none"/><g transform="translate(362 250) rotate(9)"><path d="M6 6 L26 -6 H204 Q212 -6 212 2 V66 Q212 74 204 74 H26 L6 58Z" fill="#4c0810" opacity=".45"/><path d="M0 0 L20 -12 H198 Q206 -12 206 -4 V60 Q206 68 198 68 H20 L0 54Z" fill="#fff8e8"/><circle cx="14" cy="27" r="6" fill="#a3141f"/><text x="112" y="41" text-anchor="middle" font-family="'Great Vibes','Segoe Script',cursive" font-size="33" fill="#8c1420" id="jmeno"></text></g></g>
+ </svg>
+</button>
+<p id="rada">Ťukni na mašli</p>
+<div id="dole"><button id="zvetsi">Zvětšit</button><a id="stahni" download="Darkovy-poukaz.pdf">Stáhnout v PDF</a><button id="znovu">Zabalit zpět</button></div>
+<div id="lupa"><img alt="Dárkový poukaz zvětšený"></div><button id="zavri">Zavřít</button>
+<script src="three.min.js"></script><script src="darek3d.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body,klid=matchMedia('(prefers-reduced-motion:reduce)').matches,V=$('voucher'),O=$('obal');
+let stav='zabaleno';
+
+// vzor uvnitř obálky
+$('vzor').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${40+i%10*58}" cy="${34+(i/10|0)*62}" r="5"/>`).join('');
+
+// jedlové větvičky v rozích
+function vetve(){
+ const W=innerWidth,H=innerHeight,k=Math.max(.62,Math.min(1.3,Math.min(W,H)/620));let s='',n=7;
+ const r=()=>(n=(n*16807)%2147483647)/2147483647;
+ const vetev=(x,y,a,d,b)=>{let p='',q='',c=a,px=x,py=y;const m=Math.round(d/4);
+  for(let i=0;i<m;i++){px+=Math.cos(c)*4;py+=Math.sin(c)*4;c+=b/m;const l=(34*(1-i/m*.65)+r()*7)*k;
+   for(const z of[-1,1]){const t=c+z*(.72+r()*.28);p+=`M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(t)*l).toFixed(1)} ${(Math.sin(t)*l).toFixed(1)}`}
+   q+=(i?'L':'M')+px.toFixed(1)+' '+py.toFixed(1)}
+  const e=['#0a3a26','#2c8054','#4fa671'][n%3];
+  return `<path d="${p}" stroke="#0b3d29" stroke-width="${4.4*k}" transform="translate(3 5)"/><path d="${p}" stroke="${e=='#0a3a26'?'#3a915f':e}" stroke-width="${2.4*k}"/><path d="${q}" stroke="#5b3a22" stroke-width="${4*k}"/>`};
+ const g=(x,y,R,b,t)=>`<path d="M${x} ${y-R-30*k}V${y-R}" stroke="#f0cf85" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${R}" fill="${t}"/><path d="M${x+R*.95} ${y-R*.3}A${R} ${R} 0 1 1 ${x-R*.8} ${y+R*.6}A${R*1.15} ${R*1.15} 0 0 0 ${x+R*.95} ${y-R*.3}Z" fill="${b}"/><rect x="${x-R*.22}" y="${y-R*1.2}" width="${R*.44}" height="${R*.3}" rx="2" fill="#f0cf85"/><ellipse cx="${x-R*.32}" cy="${y-R*.42}" rx="${R*.2}" ry="${R*.13}" fill="#fff" opacity=".75" transform="rotate(-35 ${x-R*.32} ${y-R*.42})"/>`;
+ s+=vetev(-10,-6,.12,250*k,.35)+vetev(-8,10,1.15,230*k,.25)+vetev(-10,-10,.62,190*k,.1);
+ s+=vetev(W+10,-6,3.02,250*k,-.35)+vetev(W+8,10,1.99,230*k,-.25)+vetev(W+10,-10,2.52,190*k,-.1);
+ s+=vetev(-10,H+6,-.2,200*k,-.2)+vetev(-8,H,-1.1,170*k,-.2)+vetev(W+10,H+6,3.34,200*k,.2)+vetev(W+8,H,4.24,170*k,.2);
+ s+=g(74*k,104*k,21*k,'#8c1420','#cf2c38')+g(W-70*k,112*k,24*k,'#c0862a','#efc569')+(W<600?'':g(W-128*k,66*k,15*k,'#8c1420','#cf2c38')+g(136*k,62*k,14*k,'#c0862a','#efc569'));
+ $('vetve').innerHTML=`<g fill="none" stroke-linecap="round">${s}</g>`.replace(/fill="none" stroke-linecap/,'fill="none" stroke-linecap');
+}
+
+// umístění voucheru: v obálce, vysunutý, velký
+const meze=()=>{const r=(V.naturalWidth||3)/(V.naturalHeight||2),W=innerWidth,H=innerHeight,h1=H*.045+Math.max(38,H*.064)*1.05+14,d=112+H*.03,
+ fw=Math.min(W*.94,(H-h1-d)*r,1000),fh=fw/r,w=O.offsetWidth,h=O.offsetHeight,s=Math.min(w*.9/fw,h*.86/fh);
+ V.style.width=fw+'px';V.style.height=fh+'px';
+ const t=(y,k,o='')=>`translate(-50%,-50%) translateY(${y}px) scale(${k}) ${o}`;
+ return{w,stred:H*.54,fw,yc:h1+(H-h1-d)/2,vnitr:t(h*.02,s),venku:t(-(h*.5+fh*s*.5)-6,s),velky:t(h1+(H-h1-d)/2-H*.54,1)}};
+const anim=async(e,k,o)=>{const a=(typeof e=='string'?$(e):e).animate(k,{fill:'forwards',easing:'cubic-bezier(.45,.05,.3,1)',...o});await a.finished;return a};
+const T=(a,...o)=>({transform:a,...Object.assign({},...o)});
+
+// jemné zvonečky
+let ac;const cink=(f,t,g=.09)=>{if(!ac)return;for(const[m,z]of[[1,1],[2.76,.4],[5.4,.15]]){const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime+t;o.frequency.value=f*m;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(g*z,n+.008);v.gain.exponentialRampToValueAtTime(.0001,n+1.6/m**.5);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+1.8)}};
+
+// Poukaz, PDF i jméno jsou zašifrované v darek.bin; klíč je jen v odkazu za #.
+let tajne=null;
+const nacti=(async()=>{const k=location.hash.slice(1).match(/^[0-9a-f]{32}/i);if(!k)throw Error('klic');
+ const b=new Uint8Array(await(await fetch('darek.bin')).arrayBuffer()),key=await crypto.subtle.importKey('raw',Uint8Array.from(k[0].match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt']);
+ const t=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))),bl=(s,type)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type}));
+ V.src=$('lupa').firstChild.src=bl(t.jpg,'image/jpeg');V.alt=t.alt;await V.decode();$('stahni').href=bl(t.pdf,'application/pdf');$('jmeno').textContent=t.jmeno;tajne=t;if(stav!='zabaleno')return;plocha()})();
+nacti.catch(()=>{B.classList.remove('cekej');O.disabled=true;$('rada').textContent=location.hash.length>32?'Dárek se nenačetl. Zkus stránku obnovit.':'Odkaz není celý. Otevři ho prosím přímo ze zprávy.'});
+// 3D verze; když ji telefon nezvládne, zůstane kreslená obálka
+let D3=null,t3=0,start3=0;
+const cekam=setTimeout(()=>B.classList.remove('cekej'),7000);
+(async()=>{try{
+ await nacti;if(klid)throw 0;
+ const o=new Image();o.src=V.src;await o.decode();
+ const d=await Darek3D($('tri'),{rozmery:meze,jmeno:tajne.jmeno,voucher:o});
+ if(stav!='zabaleno')return;
+ D3=d;self.darek=d;d.snimek(0,0);B.classList.add('d3');
+ const krok3=t=>{requestAnimationFrame(krok3);if(self.stop3||stav=='otevreno'||document.hidden)return;if(stav=='otvira')t3=(t-start3)/1000;if(stav=='bali')t3=d.konec-(t-start3)/1000*1.6;d.snimek(Math.max(0,Math.min(t3,d.konec)),t/1000)};requestAnimationFrame(krok3);
+}catch(e){if(e)console.warn(e)}finally{clearTimeout(cekam);B.classList.remove('cekej')}})();
+const pockej=s=>new Promise(r=>setTimeout(r,s*1000));
+async function rozbal3d(){start3=performance.now();cink(1319,.1);cink(1568,.4);cink(1760,1.6);cink(2093,1.9);
+ [1319,1568,1760,2093,2637].forEach((f,i)=>cink(f,4.2+i*.18));
+ await pockej(5.5);jiskry();await pockej(D3.konec-5.5+.05)}
+
+function velky(){V.style.transform=meze().velky}
+async function rozbal(){
+ if(stav!='zabaleno'||!tajne)return;stav='otvira';B.classList.remove('klid');B.classList.add('otevreno');
+ try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}
+ const m=meze();V.style.transform=m.vnitr;
+ if(D3)await rozbal3d();
+ else if(klid){for(const i of['stin','zada','predek','chlopen','stuha'])$(i).style.visibility='hidden'}
+ else{
+  cink(1319,0);cink(1568,.18);
+  const P={transformBox:'view-box',transformOrigin:'300px 200px'};for(const i of['mL','mP','cL','cP','uz','vis'])Object.assign($(i).style,P);
+  // mašle se rozváže
+  anim('vis',[T('none',{opacity:1}),T('translate(60px,330px) rotate(38deg)',{opacity:0})],{duration:900,easing:'ease-in'});
+  anim('cL',[T('none'),T('translate(-26px,34px) scale(1.12,1.3) rotate(8deg)')],{duration:700});
+  anim('cP',[T('none'),T('translate(26px,34px) scale(1.12,1.3) rotate(-8deg)')],{duration:700});
+  anim('mL',[T('none'),T('scale(1.06) rotate(-4deg)',{offset:.25}),T('scale(.05,.3) rotate(24deg)')],{duration:850});
+  await anim('mP',[T('none'),T('scale(1.06) rotate(4deg)',{offset:.25}),T('scale(.05,.3) rotate(-24deg)')],{duration:850});
+  anim('uz',[T('none',{opacity:1}),T('scale(.2)',{opacity:0})],{duration:260});
+  for(const[i,x]of[['cL',-150],['cP',150]])anim(i,[T(`translate(${x/6}px,34px) scale(1.12,1.3)`,{opacity:1}),T(`translate(${x}px,360px) rotate(${-x/3}deg)`,{opacity:0})],{duration:700,easing:'ease-in'});
+  $('mL').style.visibility=$('mP').style.visibility='hidden';
+  cink(1760,.05);cink(2093,.2);
+  anim('pN',[T('none'),T('translateY(-215px)')],{duration:620,easing:'ease-in'});anim('pS',[T('none'),T('translateY(225px)')],{duration:620,easing:'ease-in'});
+  anim('pW',[T('none'),T('translateX(-320px)')],{duration:720,easing:'ease-in'});await anim('pE',[T('none'),T('translateX(320px)')],{duration:720,easing:'ease-in'});
+  // chlopeň se otevře
+  const c=$('chlopen'),X=g=>`perspective(1100px) rotateX(${g}deg)`;
+  await anim(c,[T(X(0)),T(X(90))],{duration:380,easing:'ease-in'});
+  c.classList.add('rub');c.style.zIndex=2;V.style.visibility='visible';
+  await anim(c,[T(X(90)),T(X(180))],{duration:420,easing:'ease-out'});
+  // voucher se vysune
+  [1319,1568,1760,2093,2637].forEach((f,i)=>cink(f,.1+i*.16));
+  await anim(V,[T(m.vnitr),T(m.venku)],{duration:1100});
+  V.style.zIndex=10;jiskry();
+  for(const i of['stin','zada','predek'])anim(i,[T('none',{opacity:1}),T('translateY(125vh)',{opacity:1})],{duration:1000,easing:'ease-in'});
+  anim(c,[T('translateY(0) '+X(180)),T('translateY(125vh) '+X(180))],{duration:1000,easing:'ease-in'});
+  await anim(V,[T(m.venku),T(m.velky)],{duration:1150,easing:'cubic-bezier(.3,.9,.3,1.04)'});
+ }
+ V.getAnimations().forEach(a=>a.cancel());V.style.visibility='visible';V.style.zIndex=10;velky();stav='otevreno';B.classList.add('hotovo');O.setAttribute('aria-label','Zvětšit poukaz');
+}
+async function zabal(){
+ if(stav!='otevreno')return;
+ O.querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+ for(const i of['stin','zada','predek','chlopen','stuha','mL','mP'])$(i).style.visibility='';
+ $('chlopen').classList.remove('rub');$('chlopen').style.zIndex='';V.style.zIndex='';
+ if(D3){D3.snimek(D3.konec,0);B.classList.remove('hotovo');stav='bali';start3=performance.now();[1760,1568,1319].forEach((f,i)=>cink(f,.1+i*.16));await pockej(.03);V.style.visibility='';await pockej(D3.konec/1.6)}
+ V.style.visibility='';B.className=D3?'klid d3':'klid';t3=0;stav='zabaleno';O.setAttribute('aria-label','Rozbalit dárek');
+}
+function lupa(){const i=$('lupa').firstChild,r=V.naturalWidth/V.naturalHeight;i.style.width=Math.max(innerWidth*1.9,innerHeight*.9*r)+'px';$('lupa').classList.add('ano');
+ $('lupa').scrollTo(0,0);$('zavri').focus()}
+O.onclick=()=>stav=='otevreno'?lupa():rozbal();
+
+$('zvetsi').onclick=lupa;$('znovu').onclick=zabal;$('zavri').onclick=()=>$('lupa').classList.remove('ano');
+addEventListener('keydown',e=>{if(e.key=='Escape')$('zavri').click()});
+
+// sníh a zlaté jiskry
+const C=$('sneh'),x=C.getContext('2d');let vl=[],js=[],D=1;
+function plocha(){D=Math.min(2,devicePixelRatio||1);C.width=innerWidth*D;C.height=innerHeight*D;
+ vl=Array.from({length:Math.min(90,innerWidth*innerHeight/7000|0)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.4,f:Math.random()*6}));
+ vetve();if(stav=='otevreno')velky();D3?.velikost()}
+function jiskry(){for(let i=0;i<70;i++){const a=Math.random()*6.28,v=2+Math.random()*7;js.push({x:innerWidth/2,y:innerHeight*.4,a:Math.cos(a)*v,b:Math.sin(a)*v-3,r:2+Math.random()*3.5,z:1,c:['#f7dd97','#ecc266','#fff6e4','#e4444f'][i%4]})}}
+let pt=0;function krok(t){const d=Math.min(3,(t-pt)/16.7||1);pt=t;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+ x.fillStyle='#fff';for(const v of vl){v.y+=v.r*.32*d;v.x+=Math.sin(t/1400+v.f)*.25*d;if(v.y>innerHeight+4){v.y=-4;v.x=Math.random()*innerWidth}x.globalAlpha=.3+v.r*.18;x.beginPath();x.arc(v.x,v.y,v.r,0,7);x.fill()}
+ js=js.filter(j=>j.z>0);for(const j of js){j.x+=j.a*d;j.y+=j.b*d;j.b+=.13*d;j.a*=.985;j.z-=.011*d;x.globalAlpha=Math.max(0,j.z);x.fillStyle=j.c;x.beginPath();x.arc(j.x,j.y,j.r,0,7);x.fill()}
+ x.globalAlpha=1;if(!klid)requestAnimationFrame(krok)}
+addEventListener('resize',plocha);V.addEventListener('load',()=>{if(stav=='otevreno')velky()});plocha();requestAnimationFrame(krok);
+}
+</script></body></html>
