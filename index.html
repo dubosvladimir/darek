@@ -34,12 +34,12 @@ h1{position:fixed;left:16px;right:16px;top:13vh;margin:0;text-align:center;font:
 .klid #obal{animation:dech 3.2s ease-in-out infinite}
 @keyframes dech{0%,86%,100%{transform:none}89%{transform:rotate(-1.6deg)}92%{transform:rotate(1.6deg)}95%{transform:rotate(-1deg)}98%{transform:rotate(.6deg)}}
 .vnitrek{display:none}.rub .vnitrek{display:block}.rub .lic{display:none}
-#dole{position:fixed;left:8px;right:8px;bottom:max(5vh,58px);display:flex;gap:min(12px,2vw);justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s}
+#dole{position:fixed;left:8px;right:8px;bottom:max(5vh,58px);display:flex;gap:min(12px,1.6vw);justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s}
 .hotovo #dole{opacity:1;visibility:visible}
 .otevreno #rada{opacity:0}.otevreno h1{top:4.5vh;font-size:min(clamp(38px,6.4vh,60px),12vw)}
 #dole button,#dole a,#zavri{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;min-height:46px;padding:0 17px;border:1.5px solid #f3d489;border-radius:23px;background:#0b3328;color:#fff6e4;font:700 17px "Alegreya Sans","Trebuchet MS",sans-serif;cursor:pointer}
-#dole>*{font-size:min(17px,4.3vw)!important;padding:0 min(17px,3vw)!important}
-#dole a{background:#f3d489;color:#3a1408}
+#dole>*{font-size:min(17px,4vw)!important;padding:0 min(17px,2.5vw)!important}
+#dole #stahni{background:#f3d489;color:#3a1408}
 button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #lupa{position:fixed;inset:0;z-index:20;background:#082a21;overflow:auto;display:none}
 #lupa.ano{display:block}#lupa img{display:block;margin:auto;max-width:none}
@@ -86,7 +86,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
  </svg>
 </button>
 <p id="rada">Ťukni na mašli</p>
-<div id="dole"><button id="zvetsi">Zvětšit</button><a id="stahni" download="Darkovy-poukaz.pdf">Stáhnout v PDF</a><button id="znovu">Zabalit zpět</button></div>
+<div id="dole"><button id="zvetsi">Zvětšit</button><a id="stahni" download="Darkovy-poukaz.pdf">Stáhnout v PDF</a><a id="info" target="_blank" rel="noopener noreferrer">Info</a><button id="znovu">Zabalit zpět</button></div>
 <div id="lupa"><img alt="Dárkový poukaz zvětšený"></div><button id="zavri">Zavřít</button>
 <script src="three.min.js"></script><script src="darek3d.js"></script>
 <script>
@@ -130,9 +130,9 @@ let ac;const cink=(f,t,g=.09)=>{if(!ac)return;for(const[m,z]of[[1,1],[2.76,.4],[
 // Poukaz, PDF i jméno jsou zašifrované v darek.bin; klíč je jen v odkazu za #.
 let tajne=null;
 const nacti=(async()=>{const k=location.hash.slice(1).match(/^[0-9a-f]{32}/i);if(!k)throw Error('klic');
- const b=new Uint8Array(await(await fetch('darek.bin')).arrayBuffer()),key=await crypto.subtle.importKey('raw',Uint8Array.from(k[0].match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt']);
+ const b=new Uint8Array(await(await fetch('darek.bin?v=2')).arrayBuffer()),key=await crypto.subtle.importKey('raw',Uint8Array.from(k[0].match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt']);
  const t=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))),bl=(s,type)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type}));
- V.src=$('lupa').firstChild.src=bl(t.jpg,'image/jpeg');V.alt=t.alt;await V.decode();$('stahni').href=bl(t.pdf,'application/pdf');$('jmeno').textContent=t.jmeno;tajne=t;if(stav!='zabaleno')return;plocha()})();
+ V.src=$('lupa').firstChild.src=bl(t.jpg,'image/jpeg');V.alt=t.alt;await V.decode();$('stahni').href=bl(t.pdf,'application/pdf');$('jmeno').textContent=t.jmeno;t.info?.startsWith('https://')?$('info').href=t.info:$('info').remove();tajne=t;if(stav!='zabaleno')return;plocha()})();
 nacti.catch(()=>{B.classList.remove('cekej');O.disabled=true;$('rada').textContent=location.hash.length>32?'Dárek se nenačetl. Zkus stránku obnovit.':'Odkaz není celý. Otevři ho prosím přímo ze zprávy.'});
 // 3D verze; když ji telefon nezvládne, zůstane kreslená obálka
 let D3=null,t3=0,start3=0;
